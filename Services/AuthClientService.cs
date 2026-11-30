@@ -12,15 +12,25 @@ public class AuthClientService(HttpClient client, IHttpContextAccessor httpConte
         Login usuario = new() { Email = email, Password = password };
         // Realizo la llamada al web API
         var response = await client.PostAsJsonAsync("api/auth", usuario);
+
+        if (!response.IsSuccessStatusCode) return null;
+
         var token = await response.Content.ReadFromJsonAsync<AuthUser>();
 
         return token;
     }
 
-    public async void IniciaSesionAsync(List<Claim> claims)
+    public async Task IniciaSesionAsync(List<Claim> claims)
     {
         var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+        var principal = new ClaimsPrincipal(claimsIdentity);
         var authProperties = new AuthenticationProperties();
-        await httpContextAccessor.HttpContext!.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(claimsIdentity), authProperties);
+
+        await httpContextAccessor.HttpContext!.SignInAsync(
+            CookieAuthenticationDefaults.AuthenticationScheme,
+            principal,
+            authProperties);
+
+        httpContextAccessor.HttpContext.User = principal;
     }
 }

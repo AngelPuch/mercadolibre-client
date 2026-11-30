@@ -19,6 +19,8 @@ public class ComprarController(ProductosClientService productos, IConfiguration 
         {
             if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
                 return RedirectToAction("Salir", "Auth");
+            if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                return RedirectToAction("AccessDenied", "Home");
         }
 
         ViewBag.Url = configuration["UrlWebAPI"];

@@ -19,6 +19,8 @@ public class ArchivosController(ArchivosClientService archivos, IConfiguration c
         {
             if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
                 return RedirectToAction("Salir", "Auth");
+            if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                return RedirectToAction("AccessDenied", "Home");
         }
         ViewBag.Url = configuration["UrlWebAPI"];
         return View(lista);
@@ -36,6 +38,8 @@ public class ArchivosController(ArchivosClientService archivos, IConfiguration c
         {
             if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
                 return RedirectToAction("Salir", "Auth");
+            if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                return RedirectToAction("AccessDenied", "Home");
         }
         ViewBag.Url = configuration["UrlWebAPI"];
         return View(item);
@@ -84,6 +88,8 @@ public class ArchivosController(ArchivosClientService archivos, IConfiguration c
             {
                 if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
                     return RedirectToAction("Salir", "Auth");
+                if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                    return RedirectToAction("AccessDenied", "Home");
             }
         }
         ModelState.AddModelError("Portada", "No ha sido posible realizar la acción. Inténtelo nuevamente.");
@@ -104,6 +110,8 @@ public class ArchivosController(ArchivosClientService archivos, IConfiguration c
         {
             if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
                 return RedirectToAction("Salir", "Auth");
+            if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                return RedirectToAction("AccessDenied", "Home");
         }
         return View();
     }
@@ -151,6 +159,8 @@ public class ArchivosController(ArchivosClientService archivos, IConfiguration c
             {
                 if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
                     return RedirectToAction("Salir", "Auth");
+                if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                    return RedirectToAction("AccessDenied", "Home");
             }
         }
         ModelState.AddModelError("Portada", "No ha sido posible realizar la acción. Inténtelo nuevamente.");
@@ -172,6 +182,8 @@ public class ArchivosController(ArchivosClientService archivos, IConfiguration c
         {
             if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
                 return RedirectToAction("Salir", "Auth");
+            if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                return RedirectToAction("AccessDenied", "Home");
         }
         ViewBag.Url = configuration["UrlWebAPI"];
         return View(itemToDelete);
@@ -202,6 +214,8 @@ public class ArchivosController(ArchivosClientService archivos, IConfiguration c
             {
                 if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
                     return RedirectToAction("Salir", "Auth");
+                if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                    return RedirectToAction("AccessDenied", "Home");
             }
         }
         return RedirectToAction(nameof(Eliminar), new { id, showError = true });

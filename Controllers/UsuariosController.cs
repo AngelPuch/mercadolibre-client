@@ -21,6 +21,8 @@ public class UsuariosController(UsuariosClientService usuarios, RolesClientServi
         {
             if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
                 return RedirectToAction("Salir", "Auth");
+            if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                return RedirectToAction("AccessDenied", "Home");
         }
         return View(lista);
     }
@@ -37,6 +39,8 @@ public class UsuariosController(UsuariosClientService usuarios, RolesClientServi
         {
             if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
                 return RedirectToAction("Salir", "Auth");
+            if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                return RedirectToAction("AccessDenied", "Home");
         }
         return View(item);
     }
@@ -73,6 +77,8 @@ public class UsuariosController(UsuariosClientService usuarios, RolesClientServi
             {
                 if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
                     return RedirectToAction("Salir", "Auth");
+                if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                    return RedirectToAction("AccessDenied", "Home");
             }
         }
         ModelState.AddModelError("Email", "No ha sido posible realizar la acción. Inténtelo nuevamente.");
@@ -93,6 +99,8 @@ public class UsuariosController(UsuariosClientService usuarios, RolesClientServi
         {
             if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
                 return RedirectToAction("Salir", "Auth");
+            if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                return RedirectToAction("AccessDenied", "Home");
         }
         ViewBag.PuedeEditar = !(User.Identity?.Name == email);
         await RolesDropDownListAsync(itemToEdit?.Rol);
@@ -128,6 +136,8 @@ public class UsuariosController(UsuariosClientService usuarios, RolesClientServi
             {
                 if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
                     return RedirectToAction("Salir", "Auth");
+                if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                    return RedirectToAction("AccessDenied", "Home");
             }
         }
         ModelState.AddModelError("Nombre", "No ha sido posible realizar la acción. Inténtelo nuevamente.");
@@ -151,6 +161,8 @@ public class UsuariosController(UsuariosClientService usuarios, RolesClientServi
         {
             if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
                 return RedirectToAction("Salir", "Auth");
+            if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                return RedirectToAction("AccessDenied", "Home");
         }
         ViewBag.PuedeEditar = !(User.Identity?.Name == id);
         return View(itemToDelete);
@@ -180,6 +192,8 @@ public class UsuariosController(UsuariosClientService usuarios, RolesClientServi
             {
                 if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
                     return RedirectToAction("Salir", "Auth");
+                if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                    return RedirectToAction("AccessDenied", "Home");
             }
         }
         return RedirectToAction(nameof(Eliminar), new { id, showError = true });
