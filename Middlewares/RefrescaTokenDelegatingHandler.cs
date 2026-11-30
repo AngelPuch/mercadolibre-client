@@ -13,17 +13,23 @@ public class RefrescaTokenDelegatingHandler(AuthClientService auth, IHttpContext
         // Revisa si el servidor nos envió un nuevo token
         if (response.Headers.Contains("Set-Authorization"))
         {
-            string jwt = response.Headers.GetValues("Set-Authorization").FirstOrDefault()!;
-            var claims = new List<Claim>
-            {
-                // Todo esto se guarda en la Cookie
-                new(ClaimTypes.Name, httpContextAccessor.HttpContext?.User.FindFirstValue(ClaimTypes.Name)!),
-                new(ClaimTypes.GivenName, httpContextAccessor.HttpContext?.User.FindFirstValue(ClaimTypes.GivenName)!),
-                new("jwt", jwt),
-                new(ClaimTypes.Role, httpContextAccessor.HttpContext?.User.FindFirstValue(ClaimTypes.Role)!),
-            };
+            string? jwt = response.Headers.GetValues("Set-Authorization").FirstOrDefault();
 
-            auth.IniciaSesionAsync(claims);
+            if (!string.IsNullOrWhiteSpace(jwt))
+            {
+                var claims = new List<Claim>
+                {
+                    // Todo esto se guarda en la Cookie
+                    new(ClaimTypes.Name, httpContextAccessor.HttpContext?.User.FindFirstValue(ClaimTypes.Name)!),
+                    new(ClaimTypes.GivenName, httpContextAccessor.HttpContext?.User.FindFirstValue(ClaimTypes.GivenName)!),
+                    new("jwt", jwt),
+                    new(ClaimTypes.Role, httpContextAccessor.HttpContext?.User.FindFirstValue(ClaimTypes.Role)!),
+                };
+
+                httpContextAccessor.HttpContext!.Items["jwt"] = jwt;
+
+                await auth.IniciaSesionAsync(claims);
+            }
         }
 
         return response;

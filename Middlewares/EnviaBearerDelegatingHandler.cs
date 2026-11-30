@@ -1,3 +1,4 @@
+using System.Net.Http.Headers;
 using System.Security.Claims;
 
 namespace frontendnet.Middlewares;
@@ -6,7 +7,14 @@ public class EnviaBearerDelegatingHandler(IHttpContextAccessor httpContextAccess
 {
     protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
     {
-        request.Headers.Add("Authorization", "Bearer " + httpContextAccessor.HttpContext?.User.FindFirstValue("jwt"));
+        var httpContext = httpContextAccessor.HttpContext;
+        var jwt = httpContext?.Items["jwt"] as string ?? httpContext?.User.FindFirstValue("jwt");
+
+        if (!string.IsNullOrWhiteSpace(jwt))
+        {
+            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", jwt);
+        }
+
         return base.SendAsync(request, cancellationToken);
     }
 }
