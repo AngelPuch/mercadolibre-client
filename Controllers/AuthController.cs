@@ -1,3 +1,4 @@
+using System.Net;
 using System.Security.Claims;
 using frontendnet.Models;
 using frontendnet.Services;
@@ -65,5 +66,37 @@ public class AuthController(AuthClientService auth) : Controller
         await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
         // Sino, se redirige a la página inicial
         return RedirectToAction("Index", "Auth");
+    }
+
+    [AllowAnonymous] public IActionResult Registro() => View();
+
+    [HttpPost]
+    [AllowAnonymous]
+    [ValidateAntiForgeryToken] 
+    public async Task<IActionResult> RegistroAsync(Registro model)
+    {
+        if (ModelState.IsValid)
+        {
+            try 
+            {
+                await auth.RegistrarAsync(model); TempData["MensajeExito"] = "Cuenta creada correctamente. Ya puedes iniciar sesión."; return RedirectToAction(nameof(Index)); 
+            }
+            catch (ApiException ex)
+            {
+                if(ex.StatusCode == HttpStatusCode.Conflict)
+                {
+                    ModelState.AddApiErrors(ex, "Email");
+                }
+                else
+                {
+                    ModelState.AddApiErrors(ex);
+                }
+            }
+            catch (HttpRequestException)
+            {
+                ModelState.AddModelError("", "No se pudo conectar con el servidor. Inténtelo más tarde.");
+            }
+        }
+        return View(model);
     }
 }
