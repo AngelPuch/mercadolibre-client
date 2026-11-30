@@ -33,4 +33,16 @@ public class AuthClientService(HttpClient client, IHttpContextAccessor httpConte
 
         httpContextAccessor.HttpContext.User = principal;
     }
+
+    public async Task RegistrarAsync(Registro model)
+{
+    var payload = new
+    {
+        nombre = model.Nombre,
+        email = model.Email,
+        password = model.Password
+    };
+    var response = await client.PostAsJsonAsync("api/registro", payload);
+    await response.EnsureApiSuccessAsync();
+}
 }
