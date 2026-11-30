@@ -29,7 +29,7 @@ public class ArchivosClientService(HttpClient client)
         };
 
         var response = await client.PostAsync("api/archivos", form);
-        response.EnsureSuccessStatusCode();
+        await response.EnsureApiSuccessAsync();
     }
 
     public async Task PutAsync(Upload Archivo)
@@ -46,12 +46,12 @@ public class ArchivosClientService(HttpClient client)
         };
 
         var response = await client.PutAsync($"api/archivos/{Archivo.ArchivoId}", form);
-        response.EnsureSuccessStatusCode();
+        await response.EnsureApiSuccessAsync();
     }
 
     public async Task DeleteAsync(int id)
     {
         var response = await client.DeleteAsync($"api/archivos/{id}");
-        response.EnsureSuccessStatusCode();
+        await response.EnsureApiSuccessAsync();
     }
 }

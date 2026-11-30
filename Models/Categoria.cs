@@ -8,6 +8,7 @@ public class Categoria
     public int? CategoriaId { get; set; }
 
     [Required(ErrorMessage = "El campo {0} es obligatorio.")]
+    [StringLength(255)]
     public required string Nombre { get; set; }
 
     [Display(Name = "Eliminable")]

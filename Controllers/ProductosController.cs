@@ -67,6 +67,18 @@ public class ProductosController(ProductosClientService productos,
                 await productos.PostAsync(itemToCreate);
                 return RedirectToAction(nameof(Index));
             }
+            catch (ApiException ex)
+            {
+                if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+                    return RedirectToAction("Salir", "Auth");
+
+                if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                    return RedirectToAction("AccessDenied", "Home");
+
+                ModelState.AddApiErrors(ex);
+                await ProductosDropDownListAsync(itemToCreate.ArchivoId);
+                return View(itemToCreate);
+            }
             catch (HttpRequestException ex)
             {
                 if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
@@ -109,6 +121,18 @@ public class ProductosController(ProductosClientService productos,
                 await productos.PutAsync(itemToEdit);
                 return RedirectToAction(nameof(Index));
             }
+            catch (ApiException ex)
+            {
+                if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+                    return RedirectToAction("Salir", "Auth");
+
+                if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                    return RedirectToAction("AccessDenied", "Home");
+
+                ModelState.AddApiErrors(ex);
+                await ProductosDropDownListAsync(itemToEdit.ArchivoId);
+                return View(itemToEdit);
+            }
             catch (HttpRequestException ex)
             {
                 if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
@@ -129,7 +153,7 @@ public class ProductosController(ProductosClientService productos,
             if (itemToDelete == null) return NotFound();
 
             if (showError.GetValueOrDefault())
-                ViewData["ErrorMessage"] = "No ha sido posible realizar la acción. Inténtelo nuevamente.";
+                ViewData["ErrorMessage"] = TempData["ErrorMessage"] ?? "No ha sido posible realizar la acción. Inténtelo nuevamente.";
         }
         catch (HttpRequestException ex)
         {
@@ -150,6 +174,16 @@ public class ProductosController(ProductosClientService productos,
             {
                 await productos.DeleteAsync(id);
                 return RedirectToAction(nameof(Index));
+            }
+            catch (ApiException ex)
+            {
+                if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+                    return RedirectToAction("Salir", "Auth");
+
+                if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                    return RedirectToAction("AccessDenied", "Home");
+
+                TempData["ErrorMessage"] = ex.Mensaje;
             }
             catch (HttpRequestException ex)
             {
@@ -224,6 +258,19 @@ public class ProductosController(ProductosClientService productos,
                 await productos.PostAsync(id, categoriaid);
                 return RedirectToAction(nameof(Categorias), new { id });
             }
+            catch (ApiException ex)
+            {
+                if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+                    return RedirectToAction("Salir", "Auth");
+
+                if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                    return RedirectToAction("AccessDenied", "Home");
+
+                ViewBag.Url = configuration["UrlWebAPI"];
+                ModelState.AddApiErrors(ex);
+                await CategoriasDropDownListAsync();
+                return View(new ProductoCategoria { Producto = producto });
+            }
             catch (HttpRequestException ex)
             {
                 if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
@@ -251,7 +298,7 @@ public class ProductosController(ProductosClientService productos,
             itemToView = new ProductoCategoria { Producto = producto, CategoriaId = categoriaid, Nombre = categoria.Nombre };
 
             if (showError.GetValueOrDefault())
-                ViewData["ErrorMessage"] = "No ha sido posible realizar la acción. Inténtelo nuevamente.";
+                ViewData["ErrorMessage"] = TempData["ErrorMessage"] ?? "No ha sido posible realizar la acción. Inténtelo nuevamente.";
         }
         catch (HttpRequestException ex)
         {
@@ -271,6 +318,16 @@ public class ProductosController(ProductosClientService productos,
             {
                 await productos.DeleteAsync(id, categoriaid);
                 return RedirectToAction(nameof(Categorias), new { id });
+            }
+            catch (ApiException ex)
+            {
+                if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+                    return RedirectToAction("Salir", "Auth");
+
+                if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                    return RedirectToAction("AccessDenied", "Home");
+
+                TempData["ErrorMessage"] = ex.Mensaje;
             }
             catch (HttpRequestException ex)
             {
