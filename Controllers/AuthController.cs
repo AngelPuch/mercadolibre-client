@@ -27,6 +27,13 @@ public class AuthController(AuthClientService auth) : Controller
             {
                 // Esta función verifica en backend que el correo y contraseña sean válidos
                 var token = await auth.ObtenTokenAsync(model.Email, model.Password);
+
+                if (token == null)
+                {
+                    ModelState.AddModelError("Email", "Credenciales no válidas. Inténtelo nuevamente.");
+                    return View(model);
+                }
+                
                 var claims = new List<Claim>
                 {
                     // Todo esto se guarda en la Cookie
@@ -36,7 +43,7 @@ public class AuthController(AuthClientService auth) : Controller
                     new(ClaimTypes.Role, token.Rol),
                 };
 
-                auth.IniciaSesionAsync(claims);
+                await auth.IniciaSesionAsync(claims);
                 // Usuario válido
                 if (token.Rol == "Administrador")
                     return RedirectToAction("Index", "Productos");
@@ -51,7 +58,7 @@ public class AuthController(AuthClientService auth) : Controller
         return View(model);
     }
 
-    [Authorize(Roles = "Administrador, Usuario")]
+    [Authorize]
     public async Task<IActionResult> SalirAsync()
     {
         // Cierra la sesión

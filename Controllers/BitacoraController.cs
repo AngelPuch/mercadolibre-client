@@ -19,6 +19,8 @@ public class BitacoraController(BitacoraClientService bitacora) : Controller
         {
             if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
                 return RedirectToAction("Salir", "Auth");
+            if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                return RedirectToAction("AccessDenied", "Home");
         }
         return View(lista);
     }

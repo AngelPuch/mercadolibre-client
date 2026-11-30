@@ -19,6 +19,8 @@ public class CategoriasController(CategoriasClientService categorias) : Controll
         {
             if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
                 return RedirectToAction("Salir", "Auth");
+            if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                return RedirectToAction("AccessDenied", "Home");
         }
         return View(lista);
     }
@@ -35,6 +37,8 @@ public class CategoriasController(CategoriasClientService categorias) : Controll
         {
             if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
                 return RedirectToAction("Salir", "Auth");
+            if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                return RedirectToAction("AccessDenied", "Home");
         }
         return View(item);
     }
@@ -58,6 +62,8 @@ public class CategoriasController(CategoriasClientService categorias) : Controll
             {
                 if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
                     return RedirectToAction("Salir", "Auth");
+                if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                    return RedirectToAction("AccessDenied", "Home");
             }
         }
         ModelState.AddModelError("Nombre", "No ha sido posible realizar la acción. Inténtelo nuevamente.");
@@ -76,6 +82,8 @@ public class CategoriasController(CategoriasClientService categorias) : Controll
         {
             if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
                 return RedirectToAction("Salir", "Auth");
+            if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                return RedirectToAction("AccessDenied", "Home");
         }
         return View();
     }
@@ -96,6 +104,8 @@ public class CategoriasController(CategoriasClientService categorias) : Controll
             {
                 if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
                     return RedirectToAction("Salir", "Auth");
+                if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                    return RedirectToAction("AccessDenied", "Home");
             }
         }
         ModelState.AddModelError("Nombre", "No ha sido posible realizar la acción. Inténtelo nuevamente.");
@@ -117,6 +127,8 @@ public class CategoriasController(CategoriasClientService categorias) : Controll
         {
             if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
                 return RedirectToAction("Salir", "Auth");
+            if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                return RedirectToAction("AccessDenied", "Home");
         }
         return View(itemToDelete);
     }
@@ -135,6 +147,8 @@ public class CategoriasController(CategoriasClientService categorias) : Controll
             {
                 if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
                     return RedirectToAction("Salir", "Auth");
+                if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                    return RedirectToAction("AccessDenied", "Home");
             }
         }
         return RedirectToAction(nameof(Eliminar), new { id, showError = true });

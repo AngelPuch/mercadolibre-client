@@ -24,6 +24,8 @@ public class ProductosController(ProductosClientService productos,
         {
             if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
                 return RedirectToAction("Salir", "Auth");
+            if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                return RedirectToAction("AccessDenied", "Home");
         }
         if (User.FindFirstValue(ClaimTypes.Role) == "Administrador")
             ViewBag.SoloAdmin = true;
@@ -46,6 +48,8 @@ public class ProductosController(ProductosClientService productos,
         {
             if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
                 return RedirectToAction("Salir", "Auth");
+            if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                return RedirectToAction("AccessDenied", "Home");
         }
         return View(item);
     }
@@ -71,6 +75,8 @@ public class ProductosController(ProductosClientService productos,
             {
                 if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
                     return RedirectToAction("Salir", "Auth");
+                if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                    return RedirectToAction("AccessDenied", "Home");
             }
         }
         await ProductosDropDownListAsync();
@@ -91,6 +97,8 @@ public class ProductosController(ProductosClientService productos,
         {
             if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
                 return RedirectToAction("Salir", "Auth");
+            if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                return RedirectToAction("AccessDenied", "Home");
         }
         await ProductosDropDownListAsync();
         return View(itemToEdit);
@@ -113,6 +121,8 @@ public class ProductosController(ProductosClientService productos,
             {
                 if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
                     return RedirectToAction("Salir", "Auth");
+                if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                    return RedirectToAction("AccessDenied", "Home");
             }
         }
         await ProductosDropDownListAsync();
@@ -135,6 +145,8 @@ public class ProductosController(ProductosClientService productos,
         {
             if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
                 return RedirectToAction("Salir", "Auth");
+            if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                return RedirectToAction("AccessDenied", "Home");
         }
         ViewBag.Url = configuration["UrlWebAPI"];
         return View(itemToDelete);
@@ -155,6 +167,8 @@ public class ProductosController(ProductosClientService productos,
             {
                 if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
                     return RedirectToAction("Salir", "Auth");
+                if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                    return RedirectToAction("AccessDenied", "Home");
             }
         }
         // En caso de error
@@ -181,6 +195,8 @@ public class ProductosController(ProductosClientService productos,
         {
             if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
                 return RedirectToAction("Salir", "Auth");
+            if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                return RedirectToAction("AccessDenied", "Home");
         }
         ViewData["ProductoId"] = itemToView?.ProductoId;
         ViewBag.Url = configuration["UrlWebAPI"];
@@ -202,6 +218,8 @@ public class ProductosController(ProductosClientService productos,
         {
             if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
                 return RedirectToAction("Salir", "Auth");
+            if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                return RedirectToAction("AccessDenied", "Home");
         }
         ViewBag.Url = configuration["UrlWebAPI"];
         return View(itemToView);
@@ -228,6 +246,8 @@ public class ProductosController(ProductosClientService productos,
             {
                 if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
                     return RedirectToAction("Salir", "Auth");
+                if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                    return RedirectToAction("AccessDenied", "Home");
             }
         }
         // En caso de error
@@ -257,6 +277,8 @@ public class ProductosController(ProductosClientService productos,
         {
             if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
                 return RedirectToAction("Salir", "Auth");
+            if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                return RedirectToAction("AccessDenied", "Home");
         }
         ViewBag.Url = configuration["UrlWebAPI"];
         return View(itemToView);
@@ -276,6 +298,8 @@ public class ProductosController(ProductosClientService productos,
             {
                 if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
                     return RedirectToAction("Salir", "Auth");
+                if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                    return RedirectToAction("AccessDenied", "Home");
             }
         }
         // En caso de error
