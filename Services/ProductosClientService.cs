@@ -17,30 +17,30 @@ public class ProductosClientService(HttpClient client)
     public async Task PostAsync(Producto producto)
     {
         var response = await client.PostAsJsonAsync("api/productos", producto);
-        response.EnsureSuccessStatusCode();
+        await response.EnsureApiSuccessAsync();
     }
 
     public async Task PutAsync(Producto producto)
     {
         var response = await client.PutAsJsonAsync($"api/productos/{producto.ProductoId}", producto);
-        response.EnsureSuccessStatusCode();
+        await response.EnsureApiSuccessAsync();
     }
 
     public async Task DeleteAsync(int id)
     {
         var response = await client.DeleteAsync($"api/productos/{id}");
-        response.EnsureSuccessStatusCode();
+        await response.EnsureApiSuccessAsync();
     }
 
     public async Task PostAsync(int id, int categoriaid)
     {
         var response = await client.PostAsJsonAsync($"api/productos/{id}/categoria", new { categoriaid });
-        response.EnsureSuccessStatusCode();
+        await response.EnsureApiSuccessAsync();
     }
 
     public async Task DeleteAsync(int id, int categoriaid)
     {
         var response = await client.DeleteAsync($"api/productos/{id}/categoria/{categoriaid}");
-        response.EnsureSuccessStatusCode();
+        await response.EnsureApiSuccessAsync();
     }
 }

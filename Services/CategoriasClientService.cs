@@ -17,18 +17,18 @@ public class CategoriasClientService(HttpClient client)
     public async Task PostAsync(Categoria categoria)
     {
         var response = await client.PostAsJsonAsync("api/categorias", categoria);
-        response.EnsureSuccessStatusCode();
+        await response.EnsureApiSuccessAsync();
     }
 
     public async Task PutAsync(Categoria categoria)
     {
         var response = await client.PutAsJsonAsync($"api/categorias/{categoria.CategoriaId}", categoria);
-        response.EnsureSuccessStatusCode();
+        await response.EnsureApiSuccessAsync();
     }
 
     public async Task DeleteAsync(int id)
     {
         var response = await client.DeleteAsync($"api/categorias/{id}");
-        response.EnsureSuccessStatusCode();
+        await response.EnsureApiSuccessAsync();
     }
 }

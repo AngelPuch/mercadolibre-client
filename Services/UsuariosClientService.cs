@@ -17,18 +17,18 @@ public class UsuariosClientService(HttpClient client)
     public async Task PostAsync(UsuarioPwd usuario)
     {
         var response = await client.PostAsJsonAsync("api/usuarios", usuario);
-        response.EnsureSuccessStatusCode();
+        await response.EnsureApiSuccessAsync();
     }
 
     public async Task PutAsync(Usuario usuario)
     {
         var response = await client.PutAsJsonAsync($"api/usuarios/{usuario.Email}", usuario);
-        response.EnsureSuccessStatusCode();
+        await response.EnsureApiSuccessAsync();
     }
 
     public async Task DeleteAsync(string email)
     {
         var response = await client.DeleteAsync($"api/usuarios/{email}");
-        response.EnsureSuccessStatusCode();
+        await response.EnsureApiSuccessAsync();
     }
 }

@@ -58,9 +58,10 @@ public class ArchivosController(ArchivosClientService archivos, IConfiguration c
         {
             try
             {
-                if ((itemToCreate.Portada.Length / 1024) > 100)
+                const long maxFileSize = 2 * 1024 * 1024;
+                if (itemToCreate.Portada.Length > maxFileSize)
                 {
-                    ModelState.AddModelError("Portada", $"{itemToCreate.Portada.Length / 1024} KB supera el tamprecio máximo permitido.");
+                    ModelState.AddModelError("Portada", $"{itemToCreate.Portada.Length / 1024} KB supera el tamaño máximo permitido (2 MB).");
                     return View(itemToCreate);
                 }
                 if (itemToCreate.Portada.ContentType != "image/jpeg")
@@ -71,6 +72,17 @@ public class ArchivosController(ArchivosClientService archivos, IConfiguration c
 
                 await archivos.PostAsync(itemToCreate);
                 return RedirectToAction(nameof(Index));
+            }
+            catch (ApiException ex)
+            {
+                if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+                    return RedirectToAction("Salir", "Auth");
+
+                if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                    return RedirectToAction("AccessDenied", "Home");
+
+                ModelState.AddApiErrors(ex, "Portada");
+                return View(itemToCreate);
             }
             catch (HttpRequestException ex)
             {
@@ -117,9 +129,10 @@ public class ArchivosController(ArchivosClientService archivos, IConfiguration c
         {
             try
             {
-                if ((itemToEdit.Portada.Length / 1024) > 100)
+                const long maxFileSize = 2 * 1024 * 1024;
+                if (itemToEdit.Portada.Length > maxFileSize)
                 {
-                    ModelState.AddModelError("Portada", $"{itemToEdit.Portada.Length / 1024} KB supera el tamprecio máximo permitido.");
+                    ModelState.AddModelError("Portada", $"{itemToEdit.Portada.Length / 1024} KB supera el tamaño máximo permitido (2 MB).");
                     return View(itemToEdit);
                 }
                 if (itemToEdit.Portada.ContentType != "image/jpeg")
@@ -130,6 +143,17 @@ public class ArchivosController(ArchivosClientService archivos, IConfiguration c
 
                 await archivos.PutAsync(itemToEdit);
                 return RedirectToAction(nameof(Index));
+            }
+            catch (ApiException ex)
+            {
+                if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+                    return RedirectToAction("Salir", "Auth");
+
+                if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                    return RedirectToAction("AccessDenied", "Home");
+
+                ModelState.AddApiErrors(ex, "Portada");
+                return View(itemToEdit);
             }
             catch (HttpRequestException ex)
             {
@@ -152,7 +176,7 @@ public class ArchivosController(ArchivosClientService archivos, IConfiguration c
             if (itemToDelete == null) return NotFound();
 
             if (showError.GetValueOrDefault())
-                ViewData["ErrorMessage"] = "No ha sido posible realizar la acción. Inténtelo nuevamente.";
+                ViewData["ErrorMessage"] = TempData["ErrorMessage"] ?? "No ha sido posible realizar la acción. Inténtelo nuevamente.";
         }
         catch (HttpRequestException ex)
         {
@@ -175,6 +199,16 @@ public class ArchivosController(ArchivosClientService archivos, IConfiguration c
             {
                 await archivos.DeleteAsync(id);
                 return RedirectToAction(nameof(Index));
+            }
+            catch (ApiException ex)
+            {
+                if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+                    return RedirectToAction("Salir", "Auth");
+
+                if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                    return RedirectToAction("AccessDenied", "Home");
+
+                TempData["ErrorMessage"] = ex.Mensaje;
             }
             catch (HttpRequestException ex)
             {

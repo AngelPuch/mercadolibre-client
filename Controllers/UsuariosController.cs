@@ -61,6 +61,18 @@ public class UsuariosController(UsuariosClientService usuarios, RolesClientServi
                 await usuarios.PostAsync(itemToCreate);
                 return RedirectToAction(nameof(Index));
             }
+            catch (ApiException ex)
+            {
+                if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+                    return RedirectToAction("Salir", "Auth");
+
+                if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                    return RedirectToAction("AccessDenied", "Home");
+
+                ModelState.AddApiErrors(ex, "Email");
+                await RolesDropDownListAsync(itemToCreate.Rol);
+                return View(itemToCreate);
+            }
             catch (HttpRequestException ex)
             {
                 if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
@@ -107,6 +119,19 @@ public class UsuariosController(UsuariosClientService usuarios, RolesClientServi
                 await usuarios.PutAsync(itemToEdit);
                 return RedirectToAction(nameof(Index));
             }
+            catch (ApiException ex)
+            {
+                if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+                    return RedirectToAction("Salir", "Auth");
+
+                if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                    return RedirectToAction("AccessDenied", "Home");
+
+                ModelState.AddApiErrors(ex, "Nombre");
+                ViewBag.PuedeEditar = !(User.Identity?.Name == email);
+                await RolesDropDownListAsync(itemToEdit?.Rol);
+                return View(itemToEdit);
+            }
             catch (HttpRequestException ex)
             {
                 if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
@@ -130,7 +155,7 @@ public class UsuariosController(UsuariosClientService usuarios, RolesClientServi
             if (itemToDelete == null) return NotFound();
 
             if (showError.GetValueOrDefault())
-                ViewData["ErrorMessage"] = "No ha sido posible realizar la acción. Inténtelo nuevamente.";
+                ViewData["ErrorMessage"] = TempData["ErrorMessage"] ?? "No ha sido posible realizar la acción. Inténtelo nuevamente.";
         }
         catch (HttpRequestException ex)
         {
@@ -152,6 +177,16 @@ public class UsuariosController(UsuariosClientService usuarios, RolesClientServi
             {
                 await usuarios.DeleteAsync(id);
                 return RedirectToAction(nameof(Index));
+            }
+            catch (ApiException ex)
+            {
+                if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+                    return RedirectToAction("Salir", "Auth");
+
+                if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                    return RedirectToAction("AccessDenied", "Home");
+
+                TempData["ErrorMessage"] = ex.Mensaje;
             }
             catch (HttpRequestException ex)
             {
