@@ -1,0 +1,103 @@
+@model List<Pedido>
+@{
+    ViewData["Title"] = "Pedidos recibidos";
+    ViewData["SubTitle"] = "Listado";
+    var zonaHoraria = TimeZoneInfo.FindSystemTimeZoneById("America/Mexico_City");
+}
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb small">
+        <li class="breadcrumb-item active" aria-current="page">@ViewData["SubTitle"]</li>
+    </ol>
+</nav>
+
+<h2 class="text-center mb-3">@ViewData["Title"] <small class="text-muted fs-5">@ViewData["SubTitle"]</small></h2>
+
+<div class="row small mb-3">
+    <div class="col text-end">
+        Mostrando @Model.Count elementos
+    </div>
+</div>
+
+@if (Model.Count > 0)
+{
+    @foreach (var pedido in Model)
+    {
+        var fechaLocal = TimeZoneInfo.ConvertTimeFromUtc(
+            DateTime.SpecifyKind(pedido.Fecha, DateTimeKind.Utc),
+            zonaHoraria);
+
+        <div class="card mb-4 shadow-sm">
+            <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <div>
+                    <strong>Pedido #@pedido.PedidoId</strong>
+                    <span class="badge text-bg-success ms-2">@pedido.Estado</span>
+                </div>
+                <div class="small text-muted">
+                    @fechaLocal.ToString("dd/MM/yyyy HH:mm")
+                </div>
+            </div>
+            <div class="card-body small">
+                <div class="row mb-3">
+                    <div class="col-md-8">
+                        <span class="text-muted">Cliente:</span>
+                        @if (pedido.Usuario != null)
+                        {
+                            <strong>@pedido.Usuario.Nombre</strong>
+                            <span class="text-muted">(@pedido.Usuario.Email)</span>
+                        }
+                        else
+                        {
+                            <span class="text-muted fst-italic">Usuario eliminado</span>
+                        }
+                    </div>
+                    <div class="col-md-4 text-md-end">
+                        <span class="text-muted">Total:</span>
+                        <strong class="fs-6">@pedido.Total.ToString("C")</strong>
+                    </div>
+                </div>
+
+                @if (pedido.Items.Count > 0)
+                {
+                    <div class="table-responsive">
+                        <table class="table table-striped table-bordered table-sm mb-0">
+                            <thead class="text-center">
+                                <tr>
+                                    <th>Producto</th>
+                                    <th width="100">Cantidad</th>
+                                    <th width="140">Precio unitario</th>
+                                    <th width="140">Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in pedido.Items)
+                                {
+                                    <tr>
+                                        <td>@(string.IsNullOrWhiteSpace(item.Titulo) ? "Producto eliminado" : item.Titulo)</td>
+                                        <td class="text-center">@item.Cantidad</td>
+                                        <td class="text-end">@item.PrecioUnitario.ToString("C")</td>
+                                        <td class="text-end">@item.Subtotal.ToString("C")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-secondary mb-0" role="alert">
+                        Este pedido no tiene productos registrados.
+                    </div>
+                }
+            </div>
+        </div>
+    }
+}
+else
+{
+    <div class="mt-5">
+        <div class="alert alert-warning" role="alert">
+            No se han recibido pedidos todavía.
+        </div>
+    </div>
+}
