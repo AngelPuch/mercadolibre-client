@@ -10,7 +10,7 @@
         <p class="card-text">@Model.Titulo</p>
         <h5 class="card-title">@Html.DisplayFor(model => model.Precio)</h5>
         <p class="card-text">
-            @foreach (var cat in Model.Categorias!)
+            @foreach (var cat in Model.Categorias ?? [])
             {
                 <span class="badge rounded-pill text-bg-warning">@cat.Nombre</span>
             }
@@ -18,6 +18,19 @@
         <p class="mt-auto card-text text-success fw-semibold small"><i class="bi bi-lightning-fill"></i> Envío gratis</p>
     </div>
     <div class="card-footer">
-        <a class="btn btn-primary btn-sm" href="#" role="button">Comprar</a>
+        <form asp-controller="Comprar" asp-action="Agregar" method="post">
+            <input type="hidden" name="ProductoId" value="@Model.ProductoId" />
+            @if (!string.IsNullOrWhiteSpace(ViewBag.search as string))
+            {
+                <input type="hidden" name="s" value="@ViewBag.search" />
+            }
+            <div class="input-group input-group-sm">
+                <input type="number" name="Cantidad" value="1" min="1" max="999" step="1" required
+                    class="form-control" style="max-width: 75px;" aria-label="Cantidad" />
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-cart-plus"></i> Agregar
+                </button>
+            </div>
+        </form>
     </div>
 </div>
