@@ -1,4 +1,5 @@
 using System.Net;
+using System.Text.Json;
 using frontendnet.Models;
 using frontendnet.Services;
 using Microsoft.AspNetCore.Authorization;
@@ -7,7 +8,10 @@ using Microsoft.AspNetCore.Mvc;
 namespace frontendnet;
 
 [Authorize(Roles = "Usuario")]
-public class CarritoController(CarritoClientService carrito, IConfiguration configuration) : Controller
+public class CarritoController(
+    CarritoClientService carrito,
+    PedidosClientService pedidos,
+    IConfiguration configuration) : Controller
 {
     public async Task<IActionResult> Index()
     {
@@ -114,5 +118,63 @@ public class CarritoController(CarritoClientService carrito, IConfiguration conf
         }
 
         return RedirectToAction(nameof(Index));
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Confirmar()
+    {
+        try
+        {
+            var pedido = await pedidos.ConfirmarAsync();
+            if (pedido == null)
+            {
+                TempData["ErrorMessage"] = "No se pudo confirmar la compra. Inténtelo nuevamente.";
+                return RedirectToAction(nameof(Index));
+            }
+
+            TempData["PedidoConfirmado"] = JsonSerializer.Serialize(pedido);
+            return RedirectToAction(nameof(Confirmacion));
+        }
+        catch (ApiException ex)
+        {
+            if (ex.StatusCode == HttpStatusCode.Unauthorized)
+                return RedirectToAction("Salir", "Auth");
+            if (ex.StatusCode == HttpStatusCode.Forbidden)
+                return RedirectToAction("AccessDenied", "Home");
+
+            TempData["ErrorMessage"] = ex.Mensaje;
+        }
+        catch (HttpRequestException ex)
+        {
+            if (ex.StatusCode == HttpStatusCode.Unauthorized)
+                return RedirectToAction("Salir", "Auth");
+            if (ex.StatusCode == HttpStatusCode.Forbidden)
+                return RedirectToAction("AccessDenied", "Home");
+
+            TempData["ErrorMessage"] = "No se pudo conectar con el servidor para confirmar la compra. Inténtelo más tarde.";
+        }
+
+        return RedirectToAction(nameof(Index));
+    }
+
+    [HttpGet]
+    public IActionResult Confirmacion()
+    {
+        if (TempData["PedidoConfirmado"] is not string pedidoJson || string.IsNullOrWhiteSpace(pedidoJson))
+            return RedirectToAction(nameof(Index));
+
+        try
+        {
+            var pedido = JsonSerializer.Deserialize<Pedido>(pedidoJson);
+            if (pedido == null)
+                return RedirectToAction(nameof(Index));
+
+            return View(pedido);
+        }
+        catch (JsonException)
+        {
+            return RedirectToAction(nameof(Index));
+        }
     }
 }
