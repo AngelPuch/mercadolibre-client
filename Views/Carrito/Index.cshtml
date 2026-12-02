@@ -89,10 +89,15 @@
                 <span class="text-muted">Subtotal del carrito:</span>
                 <strong class="fs-5 ms-2">@Model.Subtotal.ToString("C")</strong>
             </div>
-            <div>
+            <div class="d-flex flex-wrap gap-2">
                 <a asp-controller="Comprar" asp-action="Index" class="btn btn-outline-secondary btn-sm">
                     Seguir comprando
                 </a>
+                <form asp-action="Confirmar" method="post" id="formConfirmarCompra" class="d-inline">
+                    <button type="submit" class="btn btn-success btn-sm" id="btnConfirmarCompra">
+                        <i class="bi bi-check-circle"></i> Confirmar compra
+                    </button>
+                </form>
             </div>
         </div>
     </div>
@@ -107,4 +112,17 @@ else
             </a>
         </div>
     </div>
+}
+
+@section Scripts {
+    <script>
+        const formConfirmar = document.getElementById("formConfirmarCompra");
+        const btnConfirmar = document.getElementById("btnConfirmarCompra");
+        if (formConfirmar && btnConfirmar) {
+            formConfirmar.addEventListener("submit", () => {
+                btnConfirmar.disabled = true;
+                btnConfirmar.innerHTML = '<span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>Procesando...';
+            });
+        }
+    </script>
 }
