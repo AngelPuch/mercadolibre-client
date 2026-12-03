@@ -30,7 +30,7 @@ public class ProductosController(ProductosClientService productos,
         if (User.FindFirstValue(ClaimTypes.Role) == "Administrador")
             ViewBag.SoloAdmin = true;
 
-        ViewBag.Url = configuration["UrlWebAPI"];
+        ViewBag.Url = configuration["UrlWebAPIPublica"] ?? configuration["UrlWebAPI"];
         ViewBag.search = s;
         return View(lista);
     }
@@ -38,7 +38,7 @@ public class ProductosController(ProductosClientService productos,
     public async Task<IActionResult> Detalle(int id)
     {
         Producto? item = null;
-        ViewBag.Url = configuration["UrlWebAPI"];
+        ViewBag.Url = configuration["UrlWebAPIPublica"] ?? configuration["UrlWebAPI"];
         try
         {
             item = await productos.GetAsync(id);
@@ -56,6 +56,7 @@ public class ProductosController(ProductosClientService productos,
 
     public async Task<IActionResult> Crear()
     {
+        ViewBag.Url = configuration["UrlWebAPIPublica"] ?? configuration["UrlWebAPI"];
         await ProductosDropDownListAsync();
         return View();
     }
@@ -63,7 +64,7 @@ public class ProductosController(ProductosClientService productos,
     [HttpPost]
     public async Task<IActionResult> CrearAsync(Producto itemToCreate)
     {
-        ViewBag.Url = configuration["UrlWebAPI"];
+        ViewBag.Url = configuration["UrlWebAPIPublica"] ?? configuration["UrlWebAPI"];
         if (ModelState.IsValid)
         {
             try
@@ -99,7 +100,7 @@ public class ProductosController(ProductosClientService productos,
     public async Task<IActionResult> EditarAsync(int id)
     {
         Producto? itemToEdit = null;
-        ViewBag.Url = configuration["UrlWebAPI"];
+        ViewBag.Url = configuration["UrlWebAPIPublica"] ?? configuration["UrlWebAPI"];
         try
         {
             itemToEdit = await productos.GetAsync(id);
@@ -121,7 +122,7 @@ public class ProductosController(ProductosClientService productos,
     {
         if (id != itemToEdit.ProductoId) return NotFound();
 
-        ViewBag.Url = configuration["UrlWebAPI"];
+        ViewBag.Url = configuration["UrlWebAPIPublica"] ?? configuration["UrlWebAPI"];
         if (ModelState.IsValid)
         {
             try
@@ -172,14 +173,14 @@ public class ProductosController(ProductosClientService productos,
             if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
                 return RedirectToAction("AccessDenied", "Home");
         }
-        ViewBag.Url = configuration["UrlWebAPI"];
+        ViewBag.Url = configuration["UrlWebAPIPublica"] ?? configuration["UrlWebAPI"];
         return View(itemToDelete);
     }
 
     [HttpPost]
     public async Task<IActionResult> Eliminar(int id)
     {
-        ViewBag.Url = configuration["UrlWebAPI"];
+        ViewBag.Url = configuration["UrlWebAPIPublica"] ?? configuration["UrlWebAPI"];
         if (ModelState.IsValid)
         {
             try
@@ -233,7 +234,7 @@ public class ProductosController(ProductosClientService productos,
                 return RedirectToAction("AccessDenied", "Home");
         }
         ViewData["ProductoId"] = itemToView?.ProductoId;
-        ViewBag.Url = configuration["UrlWebAPI"];
+        ViewBag.Url = configuration["UrlWebAPIPublica"] ?? configuration["UrlWebAPI"];
         return View(itemToView);
     }
 
@@ -255,7 +256,7 @@ public class ProductosController(ProductosClientService productos,
             if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
                 return RedirectToAction("AccessDenied", "Home");
         }
-        ViewBag.Url = configuration["UrlWebAPI"];
+        ViewBag.Url = configuration["UrlWebAPIPublica"] ?? configuration["UrlWebAPI"];
         return View(itemToView);
     }
 
@@ -284,7 +285,7 @@ public class ProductosController(ProductosClientService productos,
                 if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
                     return RedirectToAction("AccessDenied", "Home");
 
-                ViewBag.Url = configuration["UrlWebAPI"];
+                ViewBag.Url = configuration["UrlWebAPIPublica"] ?? configuration["UrlWebAPI"];
                 ModelState.AddApiErrors(ex);
                 await CategoriasDropDownListAsync();
                 return View(new ProductoCategoria { Producto = producto });
@@ -298,7 +299,7 @@ public class ProductosController(ProductosClientService productos,
             }
         }
         // En caso de error
-        ViewBag.Url = configuration["UrlWebAPI"];
+        ViewBag.Url = configuration["UrlWebAPIPublica"] ?? configuration["UrlWebAPI"];
         ModelState.AddModelError("Id", "No ha sido posible realizar la acción. Inténtelo nuevamente.");
         await CategoriasDropDownListAsync();
         return View(new ProductoCategoria { Producto = producto });
@@ -327,7 +328,7 @@ public class ProductosController(ProductosClientService productos,
             if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
                 return RedirectToAction("AccessDenied", "Home");
         }
-        ViewBag.Url = configuration["UrlWebAPI"];
+        ViewBag.Url = configuration["UrlWebAPIPublica"] ?? configuration["UrlWebAPI"];
         return View(itemToView);
     }
 

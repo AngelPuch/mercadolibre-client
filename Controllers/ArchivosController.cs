@@ -22,7 +22,7 @@ public class ArchivosController(ArchivosClientService archivos, IConfiguration c
             if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
                 return RedirectToAction("AccessDenied", "Home");
         }
-        ViewBag.Url = configuration["UrlWebAPI"];
+        ViewBag.Url = configuration["UrlWebAPIPublica"] ?? configuration["UrlWebAPI"];
         return View(lista);
     }
 
@@ -41,7 +41,7 @@ public class ArchivosController(ArchivosClientService archivos, IConfiguration c
             if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
                 return RedirectToAction("AccessDenied", "Home");
         }
-        ViewBag.Url = configuration["UrlWebAPI"];
+        ViewBag.Url = configuration["UrlWebAPIPublica"] ?? configuration["UrlWebAPI"];
         return View(item);
     }
 
@@ -53,7 +53,7 @@ public class ArchivosController(ArchivosClientService archivos, IConfiguration c
     [HttpPost]
     public async Task<IActionResult> CrearAsync(Upload itemToCreate)
     {
-        ViewBag.Url = configuration["UrlWebAPI"];
+        ViewBag.Url = configuration["UrlWebAPIPublica"] ?? configuration["UrlWebAPI"];
         if (ModelState.IsValid)
         {
             try
@@ -98,7 +98,7 @@ public class ArchivosController(ArchivosClientService archivos, IConfiguration c
 
     public async Task<IActionResult> EditarAsync(int id)
     {
-        ViewBag.Url = configuration["UrlWebAPI"];
+        ViewBag.Url = configuration["UrlWebAPIPublica"] ?? configuration["UrlWebAPI"];
         try
         {
             Archivo? itemToEdit = await archivos.GetAsync(id);
@@ -124,7 +124,7 @@ public class ArchivosController(ArchivosClientService archivos, IConfiguration c
 
         ViewBag.ArchivoId = itemToEdit.ArchivoId;
         ViewBag.Nombre = itemToEdit.Nombre;
-        ViewBag.Url = configuration["UrlWebAPI"];
+        ViewBag.Url = configuration["UrlWebAPIPublica"] ?? configuration["UrlWebAPI"];
         if (ModelState.IsValid)
         {
             try
@@ -185,14 +185,14 @@ public class ArchivosController(ArchivosClientService archivos, IConfiguration c
             if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
                 return RedirectToAction("AccessDenied", "Home");
         }
-        ViewBag.Url = configuration["UrlWebAPI"];
+        ViewBag.Url = configuration["UrlWebAPIPublica"] ?? configuration["UrlWebAPI"];
         return View(itemToDelete);
     }
 
     [HttpPost]
     public async Task<IActionResult> Eliminar(int id)
     {
-        ViewBag.Url = configuration["UrlWebAPI"];
+        ViewBag.Url = configuration["UrlWebAPIPublica"] ?? configuration["UrlWebAPI"];
         if (ModelState.IsValid)
         {
             try

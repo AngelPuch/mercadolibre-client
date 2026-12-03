@@ -15,6 +15,11 @@ public class ArchivosClientService(HttpClient client)
         return await client.GetFromJsonAsync<Archivo>($"api/archivos/{id}/detalle");
     }
 
+    public async Task<HttpResponseMessage> GetContenidoAsync(int id)
+    {
+        return await client.GetAsync($"api/archivos/{id}");
+    }
+
     public async Task PostAsync(Upload Archivo)
     {
         var memoryStream = new MemoryStream();

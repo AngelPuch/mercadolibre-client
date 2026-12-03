@@ -29,7 +29,7 @@ public class ComprarController(
             ViewData["ErrorMessage"] = "No se pudo conectar con el servidor. Inténtelo más tarde.";
         }
 
-        ViewBag.Url = configuration["UrlWebAPI"];
+        ViewBag.Url = configuration["UrlWebAPIPublica"] ?? configuration["UrlWebAPI"];
         ViewBag.search = s;
         return View(lista ?? []);
     }

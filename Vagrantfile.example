@@ -1,0 +1,15 @@
+# Ajustar IP de red puente
+Vagrant.configure("2") do |config|
+  config.vm.box = "ubuntu/jammy64"
+  config.vm.hostname = "vm-frontend"
+
+  config.vm.network "public_network", ip: "192.168.1.103"
+
+  config.vm.provider "virtualbox" do |vb|
+    vb.name = "mercadolibre-frontend"
+    vb.memory = "2048"
+    vb.cpus = 2
+  end
+
+  config.vm.provision "shell", path: "deploy/frontend/provision-frontend.sh", privileged: false
+end

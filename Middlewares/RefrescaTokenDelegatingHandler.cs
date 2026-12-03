@@ -8,25 +8,31 @@ public class RefrescaTokenDelegatingHandler(AuthClientService auth, IHttpContext
     protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
     {
         var response = await base.SendAsync(request, cancellationToken);
-        if (response.IsSuccessStatusCode && response.Headers.Contains("Set-Authorization"))
+        var httpContext = httpContextAccessor.HttpContext;
 
-        // Revisa si el servidor nos envió un nuevo token
-        if (response.Headers.Contains("Set-Authorization"))
+        if (response.IsSuccessStatusCode &&
+            response.Headers.Contains("Set-Authorization") &&
+            httpContext?.User?.Identity?.IsAuthenticated == true)
         {
             string? jwt = response.Headers.GetValues("Set-Authorization").FirstOrDefault();
+            string? name = httpContext.User.FindFirstValue(ClaimTypes.Name);
+            string? givenName = httpContext.User.FindFirstValue(ClaimTypes.GivenName);
+            string? role = httpContext.User.FindFirstValue(ClaimTypes.Role);
 
-            if (!string.IsNullOrWhiteSpace(jwt))
+            if (!string.IsNullOrWhiteSpace(jwt) &&
+                !string.IsNullOrWhiteSpace(name) &&
+                !string.IsNullOrWhiteSpace(givenName) &&
+                !string.IsNullOrWhiteSpace(role))
             {
                 var claims = new List<Claim>
                 {
-                    // Todo esto se guarda en la Cookie
-                    new(ClaimTypes.Name, httpContextAccessor.HttpContext?.User.FindFirstValue(ClaimTypes.Name)!),
-                    new(ClaimTypes.GivenName, httpContextAccessor.HttpContext?.User.FindFirstValue(ClaimTypes.GivenName)!),
+                    new(ClaimTypes.Name, name),
+                    new(ClaimTypes.GivenName, givenName),
                     new("jwt", jwt),
-                    new(ClaimTypes.Role, httpContextAccessor.HttpContext?.User.FindFirstValue(ClaimTypes.Role)!),
+                    new(ClaimTypes.Role, role),
                 };
 
-                httpContextAccessor.HttpContext!.Items["jwt"] = jwt;
+                httpContext.Items["jwt"] = jwt;
 
                 await auth.IniciaSesionAsync(claims);
             }
