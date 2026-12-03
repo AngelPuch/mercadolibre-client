@@ -1,0 +1,18 @@
+[Unit]
+Description=Mercado Libre Client ASP.NET Core 8.0 Web App
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/home/vagrant/mercadolibre-client
+ExecStart=/usr/bin/dotnet /home/vagrant/mercadolibre-client/mercadolibre-client.dll
+Restart=always
+RestartSec=10
+KillSignal=SIGINT
+SyslogIdentifier=mercadolibre-client
+User=vagrant
+Environment=ASPNETCORE_ENVIRONMENT=Production
+Environment=ASPNETCORE_URLS=http://127.0.0.1:3000
+
+[Install]
+WantedBy=multi-user.target
