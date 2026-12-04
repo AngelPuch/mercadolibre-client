@@ -113,7 +113,7 @@ public class ProductosController(ProductosClientService productos,
             if (ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
                 return RedirectToAction("AccessDenied", "Home");
         }
-        await ProductosDropDownListAsync();
+        await ProductosDropDownListAsync(itemToEdit?.ArchivoId);
         return View(itemToEdit);
     }
 
