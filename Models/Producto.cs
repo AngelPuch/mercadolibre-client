@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace frontendnet.Models;
@@ -25,6 +26,7 @@ public class Producto
     public decimal Precio { get; set; }
 
     [Display(Name = "Portada")]
+    [JsonPropertyName("archivoid")]
     public int? ArchivoId { get; set; }
 
     [Display(Name = "Eliminable")]
